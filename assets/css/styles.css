@@ -213,8 +213,6 @@ button { font: inherit; }
   font-size: 16px;
   line-height: 1.4;
 }
-.hero-text p { margin: 0; text-wrap: balance; }
-.hero-text p + p { margin-top: 8px; }
 .hero-image {
   position: absolute;
   z-index: 1;
@@ -225,7 +223,9 @@ button { font: inherit; }
   max-width: none;
 }
 .whatsapp-follow {
-  margin: 22px 0 0 6px;
+  position: absolute;
+  top: 499px;
+  left: 6px;
   width: 247px;
   height: 45px;
   display: flex;
@@ -774,7 +774,7 @@ button { font: inherit; }
   .hero h1 { width: 100%; font-size: clamp(68px, 17vw, 112px); }
   .hero-role { width: 100%; font-size: clamp(30px, 7vw, 40px); }
   .hero-text { width: min(100%, 430px); }
-  .whatsapp-follow { margin: 25px 0 0; }
+  .whatsapp-follow { position: relative; top: auto; left: auto; margin-top: 25px; }
   .hero-image { position: relative; top: auto; left: auto; width: min(100%, 473px); height: auto; align-self: center; margin-top: 25px; }
   .projects { height: auto; padding: 60px 0; }
   .project-grid { grid-template-columns: 1fr; gap: 18px; }
