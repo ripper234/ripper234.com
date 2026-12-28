@@ -148,9 +148,10 @@ def main() -> int:
         if not path.exists():
             errors.append(f"Missing required file: {path.relative_to(ROOT)}")
 
-    # A CNAME file would prematurely redirect the separate project preview.
-    if (ROOT / "CNAME").exists():
-        errors.append("Unexpected CNAME file: add the custom domain only after preview approval")
+    # The site now publishes to its custom domain.
+    cname = ROOT / "CNAME"
+    if not cname.is_file() or cname.read_text(encoding="utf-8").strip() != "ripper234.com":
+        errors.append("Expected the GitHub Pages domain ripper234.com in CNAME")
 
     if errors:
         print("Smoke test failed:")
