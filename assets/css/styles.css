@@ -129,7 +129,7 @@ button { font: inherit; }
   height: 100%;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 126px 140px 154px 143px 176px 121px 120px;
+  grid-template-columns: repeat(5, 1fr) 170px 120px;
   align-items: start;
   font-family: "Ron Poppins Light", Poppins, sans-serif;
   font-weight: 300;
@@ -155,12 +155,10 @@ button { font: inherit; }
 }
 .site-nav a:hover,
 .site-nav a:focus-visible,
-.site-nav a.is-active,
-.site-nav a[aria-current="page"] { color: var(--purple); }
+.site-nav a[aria-current] { color: var(--purple); }
 .site-nav a:hover::before,
 .site-nav a:focus-visible::before,
-.site-nav a.is-active::before,
-.site-nav a[aria-current="page"]::before { background: var(--purple); }
+.site-nav a[aria-current]::before { background: var(--purple); }
 .site-nav .nav-cta {
   grid-column: 7;
   align-self: center;
@@ -243,6 +241,64 @@ button { font: inherit; }
 .whatsapp-follow:hover,
 .whatsapp-follow:focus-visible { background: #18b956; }
 
+/* Fredo */
+.fredo {
+  background: linear-gradient(105deg, #e3fbf8, #b7f4ed);
+  color: var(--copy);
+}
+.fredo-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) 1fr;
+  grid-template-areas: "heading logo" "story logo" "link logo";
+  gap: 18px 48px;
+  padding: 56px 0;
+  text-decoration: none;
+}
+.fredo-heading { grid-area: heading; align-self: center; }
+.fredo-heading span {
+  font: 700 14px/1.4 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--purple);
+}
+.fredo-heading h2 {
+  margin: 4px 0 0;
+  font: 600 clamp(40px, 6vw, 64px)/1.1 "Ron Poppins Semibold", Poppins, sans-serif;
+  letter-spacing: -.045em;
+}
+.fredo-feature img {
+  grid-area: logo;
+  place-self: center;
+  width: min(100%, 240px);
+  height: auto;
+  padding: 14% 18%;
+  background: rgba(255, 255, 255, .66);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.fredo-feature p { grid-area: story; margin: 0; max-width: 540px; font-size: 18px; line-height: 1.6; }
+#fredo-link {
+  grid-area: link;
+  justify-self: start;
+  padding: 6px 0;
+  color: var(--purple);
+  font: 700 17px/1.4 "Space Grotesk", sans-serif;
+}
+.fredo-feature:hover #fredo-link,
+.fredo-feature:focus-visible #fredo-link { text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 700px) {
+  .fredo-feature {
+    grid-template-columns: minmax(0, 1fr) 26%;
+    grid-template-areas: "heading logo" "story story" "link link";
+    gap: 16px;
+    padding: 34px 6px;
+  }
+  .fredo-feature p { font-size: 16px; max-width: none; }
+  .fredo-heading span { font-size: 12px; }
+  #fredo-link { font-size: 16px; }
+}
+
 /* Shared section titles */
 .section-title { display: flex; align-items: flex-start; gap: 14px; }
 .section-title > img { flex: 0 0 50px; width: 50px; height: 50px; object-fit: contain; }
@@ -303,6 +359,7 @@ button { font: inherit; }
   line-height: 1.25;
   margin: 0;
 }
+#fredo-link::after,
 .portfolio-item strong::after,
 .portfolio-row a::after,
 .project-card h2::after {
@@ -357,8 +414,12 @@ button { font: inherit; }
 }
 .portfolio-archive[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
 .portfolio-archive summary:hover { text-decoration: underline; text-underline-offset: 4px; }
-.portfolio-archive p { margin: 0; }
-.portfolio-archive p span { margin-left: 10px; }
+.portfolio-archive ul {
+  display: grid;
+  grid-template-columns: repeat(6, max-content);
+  gap: 16px 32px;
+  padding: 6px 0 22px;
+}
 
 /* Project links */
 .projects { padding-bottom: 64px; }
@@ -766,6 +827,8 @@ button { font: inherit; }
   .site-nav {
     position: fixed;
     top: var(--header-height);
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
     left: 0;
     right: 0;
     width: auto;

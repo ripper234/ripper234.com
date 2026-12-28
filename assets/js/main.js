@@ -10,6 +10,17 @@
   window.addEventListener('scroll', updateHeader, { passive: true });
 
   if (menuButton && nav) {
+    const sectionLinks = nav.querySelectorAll('a[href^="#"]');
+    const markSection = () => {
+      const current = window.location.hash || '#home';
+      sectionLinks.forEach(link => {
+        if (link.hash === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    markSection();
+    window.addEventListener('hashchange', markSection);
+
     const closeMenu = () => {
       nav.classList.remove('is-open');
       menuButton.setAttribute('aria-expanded', 'false');
