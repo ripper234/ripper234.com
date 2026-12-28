@@ -476,8 +476,7 @@ button { font: inherit; }
 }
 .submit-inner > img { position: absolute; top: 97px; right: 89px; width: 331px; height: 194px; }
 .outline-button,
-.solid-button,
-.live-button {
+.solid-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -708,33 +707,6 @@ button { font: inherit; }
 .contact-dots-top { top: 0; left: calc(50% - 18px); }
 .contact-dots-bottom { right: calc(50% - 514px); bottom: -1px; }
 
-/* Live calls */
-.live-calls {
-  position: relative;
-  height: 520px;
-  overflow: hidden;
-  background: url("https://static.wixstatic.com/media/11062b_867596dcd2764928aba4cac8501f4d38~mv2.jpg/v1/fill/w_1348,h_520,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_867596dcd2764928aba4cac8501f4d38~mv2.jpg") center / cover no-repeat;
-}
-.live-photo-overlay { position: absolute; inset: 0; background: rgba(88, 0, 255, .6); }
-.live-panel {
-  position: relative;
-  z-index: 1;
-  top: 95.8125px;
-  height: 342px;
-  padding-top: 48px;
-  border-radius: 23px;
-  color: #fff;
-  background: rgba(88, 0, 255, .87);
-  text-align: center;
-}
-.live-panel h2 { height: 49px; margin: 0; font-family: "Ron Montserrat Bold", Montserrat, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.225; }
-.live-lede { height: 61.8px; margin: -1px 0 0; font-family: "Ron Poppins Regular", Poppins, sans-serif; font-size: 24px; line-height: 1.2; }
-.live-button { width: 160px; margin-top: 35px; color: #fff; border-color: #fff; font-weight: 700; }
-.live-button:hover,
-.live-button:focus-visible { color: var(--purple); background: #fff; }
-.stars { margin: 35px 0 0; }
-.live-note { margin: 4px 0 0; font-size: 16px; }
-
 .site-footer {
   height: 58px;
   display: flex;
@@ -888,8 +860,6 @@ button { font: inherit; }
   .follow-column { padding-left: 0; }
   .contact-buttons { margin-left: 0; }
   .social-links { margin-left: 0; }
-  .live-calls { height: auto; min-height: 520px; padding: 70px 0; }
-  .live-panel { top: auto; height: auto; min-height: 342px; padding: 48px 24px; }
   .work-copy { width: min(835px, calc(100% - 32px)); margin-inline: auto; }
   .work-copy section:nth-child(3) h2,
   .work-copy section:nth-child(3) p { margin-left: 0; }
@@ -911,10 +881,6 @@ button { font: inherit; }
   .work-band { height: 280px; }
   .contact h2 { font-size: 36px; }
   .contact-buttons { flex-direction: column; }
-  .live-panel h2 { font-size: 34px; }
-  .live-lede { font-size: 19px; }
-  .live-lede br { display: none; }
-  .live-note { font-size: 14px; }
   .work-document { min-height: 1600px; }
 }
 
